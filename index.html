@@ -717,7 +717,7 @@
     </ul>
 
     <div class="about-data-updated">
-      <div>Dashboard updated: September 23, 2026</div>
+      <div>Dashboard updated: December 7, 2026</div>
       <div id="about-data-latest-period"></div>
     </div>
   </div>
@@ -733,13 +733,13 @@
 // ══════════════════════════════════════════════
 // DATA
 // ══════════════════════════════════════════════
-const MONTHS = ['Jul'];
-let MONTH_LABELS = ['Jul 26'];
+const MONTHS = ['Jul','Aug','Sep','Oct'];
+let MONTH_LABELS = ['Jul 26','Aug 26','Sep 26','Oct 26'];
 
-// Quarter index ranges — FY27 has only July elapsed so far; Q2/Q3/Q4 aren't included until
+// Quarter index ranges — FY27 has Jul–Oct so far; Q3/Q4 aren't included until
 // they have at least one real month (matching how FY26's Q4 grew one month at a time).
-let QIDX = { ytd:[0], q1:[0] };
-let QLABELS = { ytd:'Jul 2026', q1:'Q1 (partial): Jul 2026' };
+let QIDX = { ytd:[0,1,2,3], q1:[0,1,2], q2:[3] };
+let QLABELS = { ytd:'Jul \u2013 Oct 2026', q1:'Q1: Jul \u2013 Sep 2026', q2:'Q2 (partial): Oct 2026' };
 
 // FY 2026 is now closed (complete 12-month year, Jul 2025–Jun 2026) — frozen here as a literal,
 // same treatment as D25. This was previously assembled at page-load by copying whatever was in
@@ -853,120 +853,101 @@ const D26 = {
   fuUnique:          [131,100,102,116,108,96,85,110,123,132,102,86],
 };
 
-// FY 2027 begins — the live, actively-edited dataset. Starts with July 2026 only; grows one
-// month at a time with each monthly update, the same way FY26 did.
-// Values verified against WeHo_Care_Monthly_Report_July_2026.xlsx (Summarized Data tab) on 2026-09-23.
-// Row layout matches June 2026's export exactly (including the "Business" referral category
-// added that month), so the same label-verified row mapping was reused directly.
+// FY 2027 — the live, actively-edited dataset (Jul 2026 onward); grows one month at a time.
+// Values verified against WeHo_Care_Monthly_Report_October_2026.xlsx (Summarized Data tab) on 2026-12-07.
+// That report REVISED several July 2026 figures from the July report (e.g. presenting Housing 83->43,
+// Welfare 39->12, follow-ups 167->164, repeats 14->19, time-of-day distribution); the October
+// report's July column is used here as the latest source. Rows not shown on the dashboard:
+// referral "Schools" (0 all months), presenting "Safety Planning" and "Other", gender "Non-binary" (0).
 const D = {
-  engagements:       [133],
-  followups:         [167],
-  unique:             [109],
-
-  // FY27 has no separate unduplicated-FYTD override yet — at 1 month, the monthly figure and
-  // a true cross-month dedup are identical anyway. Once FY27 has 2+ months, pull the real
-  // total the same way FY26's was corrected: the source workbook's "Summarized Data" tab has
-  // its own FYTD column specifically for the age/gender/race/housing rows that is itself a
-  // genuine deduplicated running count (see D_demo below) — it is NOT blocked by the
-  // separate "Current" tab being blank, which is a different, unrelated part of the workbook.
-  repeats:           [14],
-  transports:        [5],
-
-  ageU17:            [0],
-  age1834:           [19],
-  age3549:           [28],
-  age5064:           [18],
-  age6579:           [16],
-  age80p:            [2],
-  ageDTS:            [26],
-
-  genderMale:        [66],
-  genderFemale:      [42],
-  genderDTS:         [1],
-
-  raceAsian:         [4],
-  raceBlack:         [30],
-  raceHispanic:      [13],
-  raceWhite:         [46],
-  raceOther:         [2],
-  raceDTS:           [14],
-
-  housingHoused:     [15],
-  housingUnhoused:   [89],
-  housingDTS:        [6],
-
-  refAmbassadors:    [10],
-  refSycamores:      [15],
-  refSelf:           [18],
-  refHCL:            [59],
-  refLawEnf:         [16],
-  refOther:          [1],
-  refWeHoAgency:     [5],
-  refWeHoStaff:      [4],
-  refFriendFam:      [2],
-  refFireEMS:        [1],
-  refDMH:               [0],
-  refConcernedCommunity:[2],
-  refLibrary:           [0],
-  refBusiness:          [0],
-
-  presBasicNeeds:    [70],
-  presHousing:       [83],
-  presWelfare:       [39],
-  presHealth:        [2],
-  presSubUse:        [1],
-  presCrisis:        [6],
-  presSuicideRisk:   [2],
-  presDangerOthers:  [0],
-
-  locPublic:         [97],
-  locTelephone:      [13],
-  locSheriff:        [4],
-  locPrivRes:        [14],
-  locBusiness:       [2],
-  locOther:          [1],
-  locED:             [1],
-  locHolloway:       [1],
-
-  dowSun: [20],
-  dowMon: [8],
-  dowTue: [20],
-  dowWed: [22],
-  dowThu: [18],
-  dowFri: [25],
-  dowSat: [20],
-
-  tod: [[13],[8],[1],[5],[18],[19],[15],[19],[10],[12],[9],[4]],
-
-  onSceneSupplies:   [47],
-  onSceneShelter:    [38],
-  onSceneFood:       [8],
-  onSceneHealth:     [4],
-  onSceneTransCoord: [4],
-  onSceneSUD:        [1],
-  onSceneMH:         [3],
-
-  fuShelter:         [51],
-  fuDeclined:        [56],
-  fuFood:            [20],
-  fuHealth:          [12],
-  fuMH:              [10],
-  fuSUD:             [5],
-
-  frLASD:            [2],
-  frLASDHoused:      [0],
-  frLASDUnhoused:    [2],
-  frLASDDTS:         [0],
-  frLACFD:           [1],
-  frLACFDHoused:     [0],
-  frLACFDUnhoused:   [1],
-  frLACFDDTS:        [0],
-  frFITRequests:     [0],
-  frHoldsApplied:    [1],
-  frHoldsVoided:     [0],
-
-  onSceneUnique:     [78],
-  fuUnique:          [106],
+  engagements:       [134,157,169,117],
+  followups:         [164,146,170,133],
+  unique:            [110,124,131,99],
+  repeats:           [19,18,25,14],
+  transports:        [5,5,6,7],
+  ageU17:            [0,0,0,1],
+  age1834:           [19,25,24,24],
+  age3549:           [29,36,45,35],
+  age5064:           [18,26,31,15],
+  age6579:           [16,13,12,11],
+  age80p:            [2,1,3,1],
+  ageDTS:            [26,23,16,13],
+  genderMale:        [67,83,88,73],
+  genderFemale:      [42,41,42,26],
+  genderDTS:         [1,0,1,0],
+  raceAsian:         [4,3,4,4],
+  raceBlack:         [31,40,33,26],
+  raceHispanic:      [13,13,15,15],
+  raceWhite:         [46,39,49,37],
+  raceOther:         [2,6,7,4],
+  raceDTS:           [14,23,23,13],
+  housingHoused:     [15,15,22,15],
+  housingUnhoused:   [90,94,97,74],
+  housingDTS:        [6,15,12,11],
+  refAmbassadors:    [10,16,8,5],
+  refSycamores:      [16,27,34,22],
+  refSelf:           [18,21,25,16],
+  refHCL:            [59,39,53,46],
+  refLawEnf:         [16,22,30,7],
+  refOther:          [1,4,3,4],
+  refWeHoAgency:     [5,10,4,1],
+  refWeHoStaff:      [4,5,2,4],
+  refFriendFam:      [2,3,3,3],
+  refFireEMS:        [1,1,1,0],
+  refDMH:            [0,0,0,0],
+  refConcernedCommunity: [2,8,6,9],
+  refLibrary:        [0,0,0,0],
+  refBusiness:       [0,1,0,0],
+  presBasicNeeds:    [71,106,115,68],
+  presHousing:       [43,25,27,26],
+  presWelfare:       [12,16,14,9],
+  presHealth:        [2,3,2,3],
+  presSubUse:        [0,2,2,2],
+  presCrisis:        [4,4,3,5],
+  presSuicideRisk:   [1,0,1,0],
+  presDangerOthers:  [0,0,0,0],
+  locPublic:         [98,91,108,81],
+  locTelephone:      [13,29,29,19],
+  locSheriff:        [4,18,15,6],
+  locPrivRes:        [14,13,12,6],
+  locBusiness:       [2,4,0,2],
+  locOther:          [1,2,2,0],
+  locED:             [1,0,1,2],
+  locHolloway:       [1,0,2,1],
+  dowSun:            [20,23,33,14],
+  dowMon:            [8,26,28,10],
+  dowTue:            [20,22,27,15],
+  dowWed:            [22,24,17,21],
+  dowThu:            [18,13,19,14],
+  dowFri:            [26,22,20,15],
+  dowSat:            [20,27,25,28],
+  onSceneSupplies:   [48,54,68,50],
+  onSceneShelter:    [38,33,48,40],
+  onSceneFood:       [9,11,22,12],
+  onSceneHealth:     [4,4,18,10],
+  onSceneTransCoord: [4,7,7,5],
+  onSceneSUD:        [1,4,6,5],
+  onSceneMH:         [3,4,7,5],
+  fuShelter:         [49,36,63,38],
+  fuDeclined:        [60,48,44,59],
+  fuFood:            [20,16,17,14],
+  fuHealth:          [12,17,18,11],
+  fuMH:              [9,6,3,12],
+  fuSUD:             [4,4,1,7],
+  frLASD:            [2,1,4,0],
+  frLASDHoused:      [0,0,3,0],
+  frLASDUnhoused:    [2,0,1,0],
+  frLASDDTS:         [0,1,0,0],
+  frLACFD:           [1,0,1,4],
+  frLACFDHoused:     [0,0,1,0],
+  frLACFDUnhoused:   [1,0,0,2],
+  frLACFDDTS:        [0,0,0,2],
+  frFITRequests:     [0,0,2,0],
+  frHoldsApplied:    [1,1,1,0],
+  frHoldsVoided:     [0,0,0,0],
+  onSceneUnique:     [79,90,96,74],
+  fuUnique:          [110,78,92,89],
+  tod: [[18,15,11,11],[15,5,11,8],[3,3,7,5],[8,18,16,9],[7,20,21,8],[3,18,17,9],[7,11,8,5],[18,12,14,17],[10,9,15,9],[24,11,12,12],[10,10,14,10],[11,25,23,14]],
 };
 
 // Free-text "Destination of transport" field from the source workbook, one entry per FY26
@@ -988,10 +969,13 @@ const TRANSPORT_DEST_26 = [
   ["Downtown LA Hotel","Hostel","Southern California Hospital Culver City","Wilshire","Culver City","Sea Shore Motel"]
 ];
 
-// Same field for FY27, one entry per month starting July 2026. Verified 2026-09-23 against
-// WeHo_Care_Monthly_Report_July_2026.xlsx.
+// Same field for FY27, one entry per month starting July 2026. Verified 2026-12-07 against
+// WeHo_Care_Monthly_Report_October_2026.xlsx.
 const TRANSPORT_DEST_27 = [
-  ["Hollywood","Hospital Culver City"]
+  ["Hollywood","Hospital Culver City"],
+  ["SMB/Doheny","Southern California Hospital Culver City","WEHO Park"],
+  ["HOLLYWOOD HUB","Southern California Hospital","Southern California Hospital Hollywood"],
+  ["6121 Lankershim Blvd.","Cedars Sinai Medical Center","The Hope Center"]
 ];
 
 
@@ -1029,6 +1013,44 @@ let D_demo = {
   housingDTS:      58,
 };
 let DEMO_TOTAL = 1167;
+
+// ── FYTD UNDUPLICATED DEMOGRAPHIC DATA — FY 2027 to date (Jul–Oct 2026) ──
+// From the "Summarized Data" tab FYTD column of WeHo_Care_Monthly_Report_October_2026.xlsx,
+// same technique as FY26 above. Unique individuals FYTD = 407. Note: unlike FY26, the four
+// breakdowns don't sum to exactly the same total in the source (age 408, gender 407, race 407,
+// housing 410), so each chart's shares are computed against its own breakdown total.
+// Update this block (and DEMO_TOTAL_27) with each new monthly report.
+const D_demo27 = {
+  ageU17: 1,
+  age1834: 78,
+  age3549: 132,
+  age5064: 79,
+  age6579: 41,
+  age80p: 7,
+  ageDTS: 70,
+  genderMale: 270,
+  genderFemale: 135,
+  genderDTS: 2,
+  raceAsian: 10,
+  raceBlack: 113,
+  raceHispanic: 53,
+  raceWhite: 146,
+  raceOther: 19,
+  raceDTS: 66,
+  housingHoused: 62,
+  housingUnhoused: 310,
+  housingDTS: 38
+};
+const DEMO_TOTAL_27 = 407;
+
+// Returns the verified unduplicated FYTD demographic object for the current view, or null
+// when the view should fall back to summing monthly counts (quarters, custom picks, FY25).
+function demoFYTD() {
+  if (!isYTD()) return null;
+  if (currentFY === '26') return D_demo;
+  if (currentFY === '27') return D_demo27;
+  return null;
+}
 
 
 // ── FY 2025 DATA (Jul 2024 – Jun 2025) ──
@@ -1315,16 +1337,16 @@ function buildCallsPatternNarrative() {
 // majority were unhoused — computed from whichever source (true FYTD dedup vs. summed
 // monthly counts) actually backs the current view, same rule buildDemoBase() below uses.
 function buildDemographicsNarrative() {
-  const useDemoFYTD = currentFY === '26' && isYTD();
+  const demoSrc = demoFYTD();
   const ageKeys = ['ageU17','age1834','age3549','age5064','age6579','age80p','ageDTS'];
-  const ageVals = useDemoFYTD ? ageKeys.map(k => D_demo[k]) : ageKeys.map(k => periodSum(k));
+  const ageVals = demoSrc ? ageKeys.map(k => demoSrc[k]) : ageKeys.map(k => periodSum(k));
   const total = ageVals.reduce((a,b)=>a+b, 0);
   if (total === 0) return 'No demographic data recorded for this period.';
   const midAgeShare = (ageVals[1] + ageVals[2] + ageVals[3]) / total;
 
-  const unhoused = useDemoFYTD ? D_demo.housingUnhoused : periodSum('housingUnhoused');
-  const housed = useDemoFYTD ? D_demo.housingHoused : periodSum('housingHoused');
-  const dts = useDemoFYTD ? D_demo.housingDTS : periodSum('housingDTS');
+  const unhoused = demoSrc ? demoSrc.housingUnhoused : periodSum('housingUnhoused');
+  const housed = demoSrc ? demoSrc.housingHoused : periodSum('housingHoused');
+  const dts = demoSrc ? demoSrc.housingDTS : periodSum('housingDTS');
   const hTotal = unhoused + housed + dts;
   const unhousedShare = hTotal ? unhoused / hTotal : 0;
 
@@ -1964,7 +1986,8 @@ function renderOverview() {
     } else if (currentFY === '25' && isYTD()) {
       overviewContext.textContent = 'FY 2025 data reflects a complete fiscal year (July 2024–June 2025). Basic needs and housing were the leading presenting issues, with Sycamores outreach as the dominant referral source that year.';
     } else if (currentFY === '27' && isYTD()) {
-      overviewContext.textContent = 'FY 2027 is just underway, with July 2026 the only month reported so far — ' + fmt(eng) + ' service calls, with housing the leading presenting issue and the Homeless Concern Line the leading referral source.';
+      // Hand-checked against the October 2026 report — rewrite with each monthly update.
+      overviewContext.textContent = 'FY 2027 to date (July–October 2026): the Care Team responded to ' + fmt(eng) + ' service calls. Volume rose each month to a September high of 169, then dropped to 117 in October. Basic needs is the leading presenting issue, and the Homeless Concern Line remains the largest referral source, with Sycamores outreach and self-referrals next.';
     } else {
       overviewContext.textContent = buildPeriodActivityNarrative();
     }
@@ -2064,29 +2087,29 @@ function renderDemographics() {
   // True unduplicated FYTD totals from Sycamores only apply to the full year-to-date view.
   // Any quarter or single-month filter uses periodSum of the monthly series instead,
   // same as FY25 (which never had a true-unduplicated FYTD figure to begin with).
-  const useDemoFYTD = currentFY === '26' && isYTD();
+  const demoSrc = demoFYTD();
+  const useDemoFYTD = !!demoSrc;
 
   var demographicsContext = document.getElementById('demographics-context');
   if (demographicsContext) demographicsContext.textContent = buildDemographicsNarrative();
 
-  const ageVals = useDemoFYTD
-    ? ['ageU17','age1834','age3549','age5064','age6579','age80p','ageDTS'].map(k=>D_demo[k])
-    : ['ageU17','age1834','age3549','age5064','age6579','age80p','ageDTS'].map(k=>periodSum(k));
+  const ageVals = ['ageU17','age1834','age3549','age5064','age6579','age80p','ageDTS'].map(k => useDemoFYTD ? demoSrc[k] : periodSum(k));
+  const raceVals = ['raceWhite','raceBlack','raceHispanic','raceDTS','raceOther','raceAsian'].map(k => useDemoFYTD ? demoSrc[k] : periodSum(k));
 
-  const raceVals = useDemoFYTD
-    ? ['raceWhite','raceBlack','raceHispanic','raceDTS','raceOther','raceAsian'].map(k=>D_demo[k])
-    : ['raceWhite','raceBlack','raceHispanic','raceDTS','raceOther','raceAsian'].map(k=>periodSum(k));
+  const gMale   = useDemoFYTD ? demoSrc.genderMale   : periodSum('genderMale');
+  const gFemale = useDemoFYTD ? demoSrc.genderFemale : periodSum('genderFemale');
+  const gDTS    = useDemoFYTD ? demoSrc.genderDTS    : periodSum('genderDTS');
 
-  const gMale   = useDemoFYTD ? D_demo.genderMale   : periodSum('genderMale');
-  const gFemale = useDemoFYTD ? D_demo.genderFemale : periodSum('genderFemale');
-  const gDTS    = useDemoFYTD ? D_demo.genderDTS    : periodSum('genderDTS');
-
-  const housed   = useDemoFYTD ? D_demo.housingHoused   : periodSum('housingHoused');
-  const unhoused = useDemoFYTD ? D_demo.housingUnhoused : periodSum('housingUnhoused');
-  const dts      = useDemoFYTD ? D_demo.housingDTS      : periodSum('housingDTS');
+  const housed   = useDemoFYTD ? demoSrc.housingHoused   : periodSum('housingHoused');
+  const unhoused = useDemoFYTD ? demoSrc.housingUnhoused : periodSum('housingUnhoused');
+  const dts      = useDemoFYTD ? demoSrc.housingDTS      : periodSum('housingDTS');
   const total    = housed + unhoused + dts || 1;
 
-  const pctBase = useDemoFYTD ? DEMO_TOTAL : total;
+  // Each chart's shares use its own breakdown total. For FY26 every breakdown sums to exactly
+  // 1,167, so this is identical to the previous DEMO_TOTAL base; for FY27 the source breakdowns
+  // differ by a few people (see D_demo27), and this keeps each chart summing to 100%.
+  const agePctBase  = ageVals.reduce((a,b)=>a+b,0);
+  const racePctBase = raceVals.reduce((a,b)=>a+b,0);
 
   var demoScopeText = useDemoFYTD
     ? 'Total by group, full FYTD unduplicated count (' + FY_CONFIG[currentFY].dateRange + ')'
@@ -2107,11 +2130,11 @@ function renderDemographics() {
   drawBar('c-age',
     ['0–17','18–34','35–49','50–64','65–79','80+','DTS'],
     ageVals,
-    [B4,B1,B1,B1,B2,B3,B4], {axisMax: niceAxisMax(ageVals), showPct: true, pctBase: pctBase, sumTo100: true}
+    [B4,B1,B1,B1,B2,B3,B4], {axisMax: niceAxisMax(ageVals), showPct: true, pctBase: agePctBase, sumTo100: true}
   );
   (function() {
     var labels = ['0–17','18–34','35–49','50–64','65–79','80+','Decline to state'];
-    var pcts = roundedPercentages(ageVals, pctBase);
+    var pcts = roundedPercentages(ageVals, agePctBase);
     renderChartDataTable('c-age-dt', 'People served by age group', ['Age group', 'Count', 'Share'],
       labels.map((lbl,i) => [lbl, fmt(ageVals[i]), pcts[i] + '%']));
   })();
@@ -2119,11 +2142,11 @@ function renderDemographics() {
   drawBar('c-race',
     ['White','Black / AA','Hispanic /\nLatino','DTS','Other /\nMulti','Asian / PI'],
     raceVals,
-    [B1,B1,B1,B3,B2,B4], {leftPad:44, axisMax: niceAxisMax(raceVals), showPct: true, pctBase: pctBase, sumTo100: true}
+    [B1,B1,B1,B3,B2,B4], {leftPad:44, axisMax: niceAxisMax(raceVals), showPct: true, pctBase: racePctBase, sumTo100: true}
   );
   (function() {
     var labels = ['White','Black / African American','Hispanic / Latino','Decline to state','Other / Multiracial','Asian / Pacific Islander'];
-    var pcts = roundedPercentages(raceVals, pctBase);
+    var pcts = roundedPercentages(raceVals, racePctBase);
     renderChartDataTable('c-race-dt', 'People served by race / ethnicity', ['Race / ethnicity', 'Count', 'Share'],
       labels.map((lbl,i) => [lbl, fmt(raceVals[i]), pcts[i] + '%']));
   })();
@@ -2213,7 +2236,7 @@ function renderCalls() {
   var callTime = CALL_TIME_CONFIG[currentFY];
   var callTimeNote = document.querySelector('#tbl-calltime')?.closest('.chart-card')?.querySelector('.chart-note');
   if (callTimeNote) {
-    callTimeNote.textContent = 'Full-year averages — ' + callTime.dateRange + '';
+    callTimeNote.textContent = 'Fiscal-year-to-date averages — ' + callTime.dateRange + '';
   }
   var initialEngagementRow = callTime.initialEngagementAvg != null
     ? '<tr><td>Avg time on initial engagement</td><td>' + callTime.initialEngagementAvg + ' min</td></tr>'
@@ -2514,7 +2537,8 @@ function updateFYNote(fy) {
     note.textContent = 'FY 2026 data covers the complete fiscal year, July 2025 through June 2026.';
     noteWrap.classList.add('visible');
   } else if (fy === '27') {
-    note.textContent = 'FY 2027 data covers July 2026 to date — a partial fiscal year. Totals reflect 1 of 12 months.';
+    var n27 = FY_CONFIG['27'].months.length;
+    note.textContent = 'FY 2027 data covers July 2026 to date — a partial fiscal year. Totals reflect ' + n27 + ' of 12 months.';
     noteWrap.classList.add('visible');
   } else {
     note.textContent = '';
@@ -2545,13 +2569,16 @@ function updateFYNote(fy) {
 
 // Fiscal-year-specific explanation of whether the Demographics page total is a true
 // unduplicated fiscal-year figure or a sum of each month's own unduplicated count.
-// Mirrors the useDemoFYTD gate used on the Demographics page itself (currentFY === '26' &&
+// Mirrors the demoFYTD() gate used on the Demographics page itself (FY26 or FY27, YTD only &&
 // isYTD()) — if that gate is ever extended to another year (e.g. a verified FY27 FYTD total
 // is added later, the same way FY26's was), extend the branch below to match rather than
 // leaving this note out of sync with what the page actually shows.
 function buildDemoMethodologyNote(fy) {
   if (fy === '26') {
     return 'Full-year demographic figures represent ' + fmt(DEMO_TOTAL) + ' unduplicated individuals served during FY 2025–26. For quarter or custom multi-month views, monthly unduplicated counts are summed instead; an individual served in more than one selected month may therefore be counted more than once.';
+  }
+  if (fy === '27' && FY_CONFIG['27'].months.length > 1) {
+    return 'Year-to-date demographic figures represent ' + fmt(DEMO_TOTAL_27) + ' unduplicated individuals served in FY 2026–27 so far (' + FY_CONFIG['27'].dateRange + '). Source category totals differ by a few individuals (age, gender, race and housing are each reported separately), so each chart’s shares use its own total. For quarter, single-month or custom views, monthly unduplicated counts are summed instead; an individual served in more than one selected month may therefore be counted more than once.';
   }
   if (fy === '27' && FY_CONFIG['27'].months.length === 1) {
     return 'FY 2027 currently includes ' + FY_CONFIG['27'].months[0] + ' reporting only. Demographic figures reflect that single month\u2019s reporting period.';
@@ -2567,8 +2594,8 @@ function buildDemoMethodologyNote(fy) {
 // computed by averaging the monthly averages together — those two methods can differ
 // meaningfully, and the FYTD column is what the City's official monthly report cites.
 // FY26 verified 2026-08-05 against WeHo_Care_Monthly_Report_June_2026.xlsx (now closed,
-// complete 12-month year). FY27 verified 2026-09-23 against
-// WeHo_Care_Monthly_Report_July_2026.xlsx (1 month so far). The transport-time discrepancy
+// complete 12-month year). FY27 verified 2026-12-07 against
+// WeHo_Care_Monthly_Report_October_2026.xlsx (Jul–Oct 2026). The transport-time discrepancy
 // flagged in prior updates (source FYTD column vs. the City's official monthly report)
 // remains an open, unresolved item — no official-report figure to compare against was
 // available this cycle either.
@@ -2590,11 +2617,11 @@ const FY_CONFIG = {
     data: D26
   },
   '27': {
-    avgResponse: 19, avgDuration: 51, avgFollowup: 15, avgTransport: 18,
-    dateRange: 'Jul 2026',
-    months: ["Jul 26"],
-    qidx: {"ytd": [0], "q1": [0]},
-    qlabels: {"ytd": "Jul 2026", "q1": "Q1 (partial): Jul 2026"},
+    avgResponse: 20, avgDuration: 20, avgFollowup: 14, avgTransport: 19,
+    dateRange: 'Jul–Oct 2026',
+    months: ["Jul 26", "Aug 26", "Sep 26", "Oct 26"],
+    qidx: {"ytd": [0, 1, 2, 3], "q1": [0, 1, 2], "q2": [3]},
+    qlabels: {"ytd": "Jul – Oct 2026", "q1": "Q1: Jul – Sep 2026", "q2": "Q2 (partial): Oct 2026"},
     data: null // populated from D27 backup in init
   }
 };
@@ -2625,18 +2652,19 @@ const CALL_TIME_CONFIG = {
     queueMin: 0, queueMax: 1435
   },
   '27': {
-    responseAvg: 19,
-    responseMedian: 14,
-    callAvg: 51,
-    callMedian: 8,
-    queueAvg: 5,
-    queueMedian: 3,
-    initialEngagementAvg: 15,
-    dateRange: 'July 2026',
-    // Verified 2026-09-23 against WeHo_Care_Monthly_Report_July_2026.xlsx — July only so far.
-    responseMin: 0, responseMax: 121,
-    callMin: 1, callMax: 1435,
-    queueMin: 0, queueMax: 114
+    responseAvg: 20,
+    responseMedian: 13,
+    callAvg: 20,
+    callMedian: 10,
+    queueAvg: 6,
+    queueMedian: 4,
+    initialEngagementAvg: 16,
+    dateRange: 'July–October 2026',
+    // Verified 2026-12-07 against WeHo_Care_Monthly_Report_October_2026.xlsx FYTD column (Jul–Oct).
+    // Note the October report revised July's call-duration figures (avg 51 -> 23, max 1,435 -> 737).
+    responseMin: 0, responseMax: 208,
+    callMin: 1, callMax: 737,
+    queueMin: 0, queueMax: 119
   }
 };
 
